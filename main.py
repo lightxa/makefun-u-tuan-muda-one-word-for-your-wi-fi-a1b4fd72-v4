@@ -30,7 +30,11 @@ WORD = "toilet"
 
 
 def validate(word):
-    """Mirror the competition gate: 1-20 chars, a single word, no padding."""
+    """Mirror the competition gate: 1-20 chars, a single word, no padding.
+
+    Also rejects control and non-printable characters, which the gate's
+    single-word rule would otherwise let slip through as invisible junk.
+    """
     if not isinstance(word, str):
         raise TypeError("word must be a string")
     if word != word.strip():
@@ -41,6 +45,8 @@ def validate(word):
         raise ValueError("word must not be only whitespace")
     if any(ch.isspace() for ch in word):
         raise ValueError("word must be a single word with no spaces")
+    if any(not ch.isprintable() for ch in word):
+        raise ValueError("word must not contain control or non-printable characters")
     return word
 
 
